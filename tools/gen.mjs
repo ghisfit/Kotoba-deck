@@ -15,7 +15,9 @@ export function reading(w) {
   return r.replace(/^、|、$/g, "");
 }
 const text = k => kind === "a" ? reading(DECK[k]) : EX[k][0];
-const todo = []; for (let k = +from; k < Math.min(+to, DECK.length); k++) if (!fs.existsSync(`${out}/${k}.mp3`)) todo.push(k);
+// ONLY=3,17,42 (env) records just those indices instead of the from-to range.
+const want = process.env.ONLY ? process.env.ONLY.split(",").map(Number) : Array.from({ length: Math.max(0, Math.min(+to, DECK.length) - +from) }, (_, i) => +from + i);
+const todo = want.filter(k => !fs.existsSync(`${out}/${k}.mp3`));
 let chars = 0, fail = 0;
 async function one(k) {
   const t = text(k); if (!t) return;

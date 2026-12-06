@@ -7,6 +7,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const stats = { n: 0, changed: 0, silent: [] };
 for (const f of fs.readdirSync(inDir).filter(f => f.endsWith(".mp3"))) {
   const src = `${inDir}/${f}`;
+  const dst = `${outDir}/${f}`; // already trimmed from this recording: skip, so an interrupted run resumes
+  if (fs.existsSync(dst) && fs.statSync(dst).mtimeMs >= fs.statSync(src).mtimeMs) continue;
   const r = spawnSync(ff, ["-i", src, "-af", `silencedetect=n=-55dB:d=${gap}`, "-f", "null", "-"], { encoding: "utf8" });
   const t = [...r.stderr.matchAll(/time=(\d+):(\d+):([\d.]+)/g)].pop(); const total = t ? +t[1] * 3600 + +t[2] * 60 + +t[3] : 0;
   const ev = [...r.stderr.matchAll(/silence_(start|end): ([0-9.]+)/g)].map(m => [m[1], +m[2]]);

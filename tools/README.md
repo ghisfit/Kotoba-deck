@@ -2,7 +2,9 @@
 
 Words (`a/`) are all recorded. Example sentences (`s/`) are recorded from 0 up to `SENT_REC` in `index.html`; the rest play with the phone voice.
 
-To record the next batch (ElevenLabs free plan = 10,000 credits a month; Flash costs half a credit per character, about 1,000 sentences):
+**`s/recorded.json` lists the text each sentence clip says.** If you edit `examples.json`, any clip whose text no longer matches is stale and gets re-recorded. The automatic batch (`ghisfit/tools/kotoba-voice`, Windows task "Kotoba voice batch", daily) does this first, then records new sentences, and resumes if a run is cut off. When doing it by hand, update `recorded.json` too.
+
+To record the next batch by hand (ElevenLabs free plan = 10,000 credits a month; Flash costs half a credit per character, about 1,000 sentences):
 
 ```sh
 export XI_KEY=...            # never commit it
